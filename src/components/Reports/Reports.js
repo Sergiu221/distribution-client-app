@@ -24,7 +24,7 @@ export default function Reports() {
 
     useEffect(() => {
         (async () => {
-            const result = await API.get('/halls/');
+            const result = await API.get('/halls');
 
             setHalls(result.data);
         })();
@@ -32,7 +32,7 @@ export default function Reports() {
 
 
     function generalListDistributed() {
-        API_BLOB.get("reports/general_list_distributed/").then((response) => {
+        API_BLOB.get("reports/general_list_distributed").then((response) => {
             const url = window.URL.createObjectURL(new Blob([response.data]));
             const link = document.createElement("a");
             link.href = url;
@@ -55,7 +55,7 @@ export default function Reports() {
     }
 
     function handleDownloadReportWithoutExam() {
-        API_BLOB.get("reports/candidates_without_exam/").then((response) => {
+        API_BLOB.get("reports/candidates_without_exam").then((response) => {
             const url = window.URL.createObjectURL(new Blob([response.data]));
             const link = document.createElement("a");
             link.href = url;
