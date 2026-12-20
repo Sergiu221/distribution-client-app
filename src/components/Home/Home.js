@@ -48,25 +48,6 @@ export default function Home() {
 
     }, [applicationState]);
 
-    const importResources = () => {
-        API.post('files/load_database').then((response) => {
-            console.log(response);
-            applicationState.isImportedResources = 'true';
-            setApplicationState({...applicationState});
-
-            API.post('data_base', applicationState).then((response) => {
-                console.log(response);
-            }, (error) => {
-                console.log(error);
-            });
-        }, (error) => {
-            console.log(error);
-        });
-    };
-
-    const ButtonImportResources = <button className="button-importButton" onClick={importResources}>Incarca</button>;
-
-
     function finalizeDistribution() {
         applicationState.isDistributed = 'true';
         applicationState.isDistributedFinalized = 'true';
@@ -138,18 +119,13 @@ export default function Home() {
                         <Card.Header>Admitere</Card.Header>
                         <Card.Body>
                             <Card.Title>Optiuni</Card.Title>
-                            {applicationState.isImportedResources === "false" &&
-                            <ButtonToolbar>
-                                {ButtonImportResources}
-                            </ButtonToolbar>
-                            }
-                            {applicationState.isImportedResources === "true" && applicationState.isDistributedFinalized === "false" &&
+                            {applicationState.isDistributedFinalized === "false" &&
                             <ButtonToolbar>
                                 <ButtonDistribution/>
                                 <ButtonReset/>
                             </ButtonToolbar>
                             }
-                            {applicationState.isImportedResources === "true" && applicationState.isDistributedFinalized === "false" &&
+                            {applicationState.isDistributedFinalized === "false" &&
                             <ButtonToolbar>
                                 {ButtonFinalizeDistribution}
                             </ButtonToolbar>

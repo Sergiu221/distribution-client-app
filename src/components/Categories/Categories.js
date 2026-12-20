@@ -15,8 +15,8 @@ export default function Categories() {
         })();
     }, []);
 
-    function showNumberCandidates(candidateDTOS) {
-        return candidateDTOS.length;
+    function showNumberCandidates(candidates) {
+        return candidates.length;
     }
 
     const buildColumnData = [
@@ -32,7 +32,7 @@ export default function Categories() {
         {field: "language", text: "Limba", dataType: "java.lang.String"},
         {field: "admissionType", text: "Tip Admitere", dataType: "java.lang.String"},
         {
-            field: "candidateDTOS",
+            field: "candidates",
             dataType: "com.sergiu.dto.candidateDTO",
             text: "Canidati",
             extra: {dataFormat: showNumberCandidates, editable: false, hiddenOnInsert: true}

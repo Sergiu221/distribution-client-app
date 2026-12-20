@@ -137,18 +137,18 @@ export default function Table(props) {
                 if (element.field !== "id" && element.field !== "") {
                     if (element.field === result[i][0]) {
                         if (result[i][1] === true) {
-                            element.isReport = true;
+                            element.report = true;
                         } else {
-                            element.isReport = false;
+                            element.report = false;
                         }
                     }
                     i++;
                 } else {
-                    element.isReport = false;
+                    element.report = false;
                 }
             } catch (e) {
                 console.log(e);
-                element.isReport = false;
+                element.report = false;
             }
         }));
 

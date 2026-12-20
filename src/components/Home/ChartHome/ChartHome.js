@@ -12,7 +12,7 @@ export default function ChartHome({categories}) {
             {
                 label: "% din total",
                 data: Object.keys(categories).map(function (key) {
-                    return (([categories[key].candidateDTOS])[0].length).toString();
+                    return (([categories[key].candidates])[0].length).toString();
                 }),
                 backgroundColor: [
                     "rgba(255, 134,159,0.4)",
